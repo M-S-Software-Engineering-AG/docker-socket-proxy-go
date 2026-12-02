@@ -164,7 +164,8 @@ bake that publishes to `ghcr.io/m-s-software-engineering-ag/docker-socket-proxy-
 `VERSION` taken from the tag name, then a GitHub release with notes since
 the previous tag. `renovate.yml` keeps `main` current and sends only
 security fixes to `release/*` (automerge). `daily-scan.yml` runs Trivy
-on `main` and every `release/*` branch every morning.
+every morning on the source of `main` and every `release/*` branch, and
+on the published `:latest` and `:latest-debug` images.
 
 `:latest` and the GitHub "Latest" release move only when the released tag
 is the highest one, so a patch on an older line never rolls them back.

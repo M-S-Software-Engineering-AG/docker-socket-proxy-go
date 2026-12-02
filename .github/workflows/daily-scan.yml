@@ -6,6 +6,13 @@ on:
       timezone: Europe/Zurich
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
-  scan:
+  source:
     uses: M-S-Software-Engineering-AG/ci-workflows/.github/workflows/go-daily-scan.yml@main
+
+  image:
+    uses: M-S-Software-Engineering-AG/ci-workflows/.github/workflows/image-daily-scan.yml@main

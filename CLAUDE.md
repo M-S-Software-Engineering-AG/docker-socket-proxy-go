@@ -101,7 +101,8 @@ docker buildx bake docker-socket-proxy \
   waits for pending Renovate PRs), `release.yml` (on `v*` tag: Trivy,
   bake + push to `ghcr.io/m-s-software-engineering-ag/docker-socket-proxy-go`, GitHub
   release), `renovate.yml` (release branches: security only),
-  `daily-scan.yml` (main + every `release/*`).
+  `daily-scan.yml` (source: main + every `release/*`; image: published
+  `:latest` + `:latest-debug`).
 - `:latest` / GitHub "Latest" only for the highest tag: `release.yml`
   passes bake `LATEST=true|false`, default `false`.
 - Builder is `golang:1.27-bookworm` + `GOTOOLCHAIN=auto`; the `go` line in
